@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Moye, a Rust and PostgreSQL Markdown editor with cloud sync.">
+  <title>Moye — Markdown editor with cloud sync</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; color: #18201e; background: #fff; }
+    * { box-sizing: border-box; }
+    main, nav { width: min(100% - 3rem, 68rem); margin: 0 auto; }
+    nav { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 1.4rem; }
+    a { color: #145446; text-underline-offset: .22em; }
+    h1 { margin: .25rem 0; font-size: clamp(3.5rem, 11vw, 8.5rem); letter-spacing: -.075em; line-height: 1; }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.45rem, 4vw, 2.2rem); letter-spacing: -.035em; }
+    .hero { padding-block: clamp(2.5rem, 8vw, 6rem) 2rem; }
+    .hero p { max-width: 34rem; font-size: clamp(1rem, 2vw, 1.25rem); line-height: 1.55; color: #45554f; }
+    .actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.7rem; }
+    .actions a { display: inline-block; padding: .7rem 1rem; border: 1px solid #24634f; text-decoration: none; border-radius: .6rem; }
+    .actions a:first-child { color: white; background: #164d3c; }
+    figure { margin: 0; padding: clamp(.5rem, 2vw, 1.4rem); border: 1px solid #e0e9e4; border-radius: 1.1rem; background: #f3f7f4; }
+    img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+    figcaption { margin-top: .65rem; color: #40534b; font-size: .86rem; }
+    section + section { padding-block: 3rem; }
+    dl { display: grid; gap: 1.2rem; margin: 0; }
+    dt { font-weight: 700; }
+    dd { margin: .2rem 0 0; color: #45554f; line-height: 1.5; }
+    :focus-visible { outline: 3px solid #07765c; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Project">
+    <strong>Moye</strong>
+    <a href="https://github.com/Mattew-W/markdown-cloud-editor">GitHub repository</a>
+  </nav>
+  <main>
+    <section class="hero" aria-labelledby="project-name">
+      <h1 id="project-name">Moye</h1>
+      <h2>A Markdown editor with cloud sync</h2>
+      <p>Write in Markdown, see a live preview, and continue from a saved version in another browser.</p>
+      <div class="actions">
+        <a href="https://github.com/Mattew-W/markdown-cloud-editor/blob/main/src/main.rs">View Rust entry point</a>
+        <a href="https://github.com/Mattew-W/markdown-cloud-editor#readme">Run the editor locally</a>
+        <a href="src/main.rs" download>Download main.rs</a>
+      </div>
+    </section>
+    <figure>
+      <img src="editor.png" alt="Moye editor with a document list, Markdown source and rendered preview" width="1440" height="900">
+      <figcaption>The running Moye editor</figcaption>
+    </figure>
+    <section aria-labelledby="implementation">
+      <h2 id="implementation">How it works</h2>
+      <dl>
+        <div><dt>Rust API</dt><dd>Actix Web handles authentication and versioned document requests. The server starts in <code>src/main.rs</code>.</dd></div>
+        <div><dt>PostgreSQL</dt><dd>Version checks protect newer saves when two browser sessions start from the same revision.</dd></div>
+        <div><dt>Browser editor</dt><dd>Local drafts retain pending edits. Rust WebAssembly powers document diagnostics.</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
